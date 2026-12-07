@@ -1,26 +1,62 @@
 
-margin-left: 25px;
-      font-size: 14px;
-    }
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080f20">
+<title>FINTRIX | Intelligence. Security. Finance.</title>
+<meta name="description" content="FINTRIX: innovación y tecnología financiera.">
 
-    .hero {
-      min-height: 75vh;
-      display: flex;
-      font-size: 13px;
-    }
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#080f20;color:white}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px 8%;border-bottom:1px solid #203450;flex-wrap:wrap;gap:18px}
+.logo{font-size:27px;font-weight:bold;letter-spacing:3px}
+.logo span,h1 span{color:#4d9bff}
+nav{display:flex;gap:22px;flex-wrap:wrap}
+nav a{color:#bdc9dc;text-decoration:none;font-size:14px}
+nav a:hover{color:#63aaff}
+.hero{min-height:75vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:60px 20px;background:radial-gradient(circle at center,#193d68,#080f20 68%)}
+.tag{color:#63aaff;letter-spacing:4px;font-size:12px;margin-bottom:25px}
+h1{font-size:clamp(48px,9vw,85px);letter-spacing:5px;margin-bottom:20px}
+.hero p{color:#b3c1d5;font-size:17px;max-width:580px;line-height:1.8}
+.button{display:inline-block;margin-top:30px;padding:15px 28px;background:#2678e8;color:white;border:0;border-radius:6px;text-decoration:none;font-weight:bold;cursor:pointer}
+.button:hover{background:#4895ff}
+.section{padding:70px 8%;text-align:center}
+.section h2{font-size:32px;margin-bottom:20px}
+.section>p{color:#aebbd0;line-height:1.8}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;margin-top:40px}
+.card{background:#101c30;border:1px solid #243b5b;border-radius:12px;padding:30px 22px;text-align:left}
+.card h3{color:#63aaff;margin-bottom:15px}
+.card p{color:#b3c1d5;line-height:1.7;font-size:14px}
 
-    @media (max-width: 600px) {
-      header {
-        flex-direction: column;
-        gap: 18px;
-      }
-
-      nav a {
-        margin: 0 8px;
-        font-size: 12px;
-      }
-    }
-  </style>
+/* PANEL */
+#panel{display:none;min-height:80vh;padding:35px 7%;background:radial-gradient(circle at top right,#17345b,#080f20 60%)}
+.panel-top{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:30px}
+.panel-top p{color:#9db0ca;margin-top:8px}
+.dashboard{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+.box{background:rgba(17,31,52,.94);border:1px solid #29466b;border-radius:15px;padding:25px;text-align:left}
+.box h3{color:#9fcaff;margin-bottom:20px}
+.balance{font-size:34px;font-weight:bold;margin:15px 0}
+.muted{color:#91a4bf;font-size:13px}
+.digital-card{background:linear-gradient(135deg,#102b50,#2469b9,#11172d);border:1px solid #72b8ff;border-radius:17px;padding:25px;min-height:190px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 12px 35px #0007}
+.digital-card .chip{font-size:27px}
+.digital-card .card-name{font-size:21px;font-weight:bold;letter-spacing:3px}
+.digital-card small{color:#c5ddff;letter-spacing:2px}
+.transaction{display:flex;justify-content:space-between;gap:10px;padding:15px 0;border-bottom:1px solid #293b53;color:#dce8f8;font-size:14px}
+.transaction:last-child{border:0}
+.positive{color:#57dba0}
+.negative{color:#ff9b9b}
+.action{background:#172943;color:white;border:1px solid #345477;border-radius:7px;padding:10px 15px;cursor:pointer}
+.action:hover{background:#24466d}
+.hidden{display:none}
+footer{text-align:center;padding:30px 15px;border-top:1px solid #243b5b;color:#8191aa;font-size:13px}
+@media(max-width:600px){
+header{flex-direction:column}
+nav{justify-content:center}
+}
+</style>
 </head>
 
 <body>
@@ -28,63 +64,117 @@ margin-left: 25px;
 <header>
   <div class="logo">FIN<span>TRIX</span></div>
   <nav>
-    <a href="#inicio">Inicio</a>
-    <a href="#nosotros">Nosotros</a>
-    <a href="#servicios">Soluciones</a>
+    <a href="#inicio" onclick="showHome()">Inicio</a>
+    <a href="#nosotros" onclick="showHome()">Nosotros</a>
+    <a href="#servicios" onclick="showHome()">Soluciones</a>
+    <a href="#panel" onclick="openPanel()">Mi panel</a>
   </nav>
 </header>
 
-<main>
-  <section class="hero" id="inicio">
-    <div class="tag">THE FUTURE OF FINANCE</div>
-    <h1>FIN<span>TRIX</span></h1>
-    <p>
-      Intelligence. Security. Finance.
-      Innovación y tecnología para construir
-      una nueva experiencia financiera digital.
-    </p>
-    <a href="#nosotros" class="button">Descubrir FINTRIX</a>
-  </section>
+<main id="home">
 
-  <section class="section" id="nosotros">
-    <h2>El futuro comienza aquí.</h2>
-    <p>
-      FINTRIX es una marca tecnológica enfocada
-      en innovación, seguridad y soluciones
-      financieras digitales.
-    </p>
-  </section>
+<section class="hero" id="inicio">
+  <div class="tag">THE FUTURE OF FINANCE</div>
+  <h1>FIN<span>TRIX</span></h1>
+  <p>
+    Intelligence. Security. Finance.
+    Innovación y tecnología para construir
+    una nueva experiencia financiera digital.
+  </p>
+  <button class="button" onclick="openPanel()">Explorar panel FINTRIX</button>
+</section>
 
-  <section class="section" id="servicios">
-    <h2>Nuestros pilares</h2>
+<section class="section" id="nosotros">
+  <h2>El futuro comienza aquí.</h2>
+  <p>
+    FINTRIX es una marca tecnológica enfocada
+    en innovación, seguridad y soluciones
+    financieras digitales.
+  </p>
+</section>
 
-    <div class="cards">
-      <div class="card">
-        <h3>Intelligence</h3>
-        <p>
-          Tecnología inteligente para desarrollar
-          nuevas experiencias digitales.
-        </p>
-      </div>
+<section class="section" id="servicios">
+  <h2>Nuestros pilares</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>Intelligence</h3>
+      <p>Tecnología inteligente para desarrollar nuevas experiencias digitales.</p>
+    </div>
+    <div class="card">
+      <h3>Security</h3>
+      <p>La seguridad y la protección de los usuarios como principios fundamentales.</p>
+    </div>
+    <div class="card">
+      <h3>Finance</h3>
+      <p>Innovación para el futuro de los servicios y herramientas financieras.</p>
+    </div>
+  </div>
+</section>
+</main>
 
-      <div class="card">
-        <h3>Security</h3>
-        <p>
-          La seguridad y la protección de los
-          usuarios como principios fundamentales.
-        </p>
-      </div>
+<!-- PANEL DE DEMOSTRACIÓN -->
+<section id="panel">
+  <div class="panel-top">
+    <div>
+      <h2>Panel FINTRIX</h2>
+      <p>Bienvenido a tu espacio digital de demostración.</p>
+    </div>
+    <button class="action" onclick="closePanel()">Volver al inicio</button>
+  </div>
 
-      <div class="card">
-        <h3>Finance</h3>
-        <p>
-          Innovación para el futuro de los
-          servicios y herramientas financieras.
-        </p>
+  <div class="dashboard">
+
+    <div class="box">
+      <h3>Saldo disponible</h3>
+      <p class="muted">Saldo ficticio de demostración</p>
+      <div class="balance" id="balance">$850.000</div>
+      <button class="action" onclick="toggleBalance()">Mostrar / ocultar saldo</button>
+    </div>
+
+    <div class="box">
+      <h3>Mi tarjeta digital</h3>
+      <div class="digital-card">
+        <div style="display:flex;justify-content:space-between">
+          <strong>FINTRIX</strong>
+          <span class="chip">▦</span>
+        </div>
+        <div>
+          <div class="card-name">FINTRIX ONE</div>
+          <small>TARJETA DE DEMOSTRACIÓN</small>
+        </div>
+        <div style="display:flex;justify-content:space-between">
+          <small>USUARIO DEMO</small>
+          <strong>VIRTUAL</strong>
+        </div>
       </div>
     </div>
-  </section>
-</main>
+
+    <div class="box">
+      <h3>Movimientos recientes</h3>
+      <div class="transaction">
+        <span>Depósito de prueba</span>
+        <strong class="positive">+$100.000</strong>
+      </div>
+      <div class="transaction">
+        <span>Compra de prueba</span>
+        <strong class="negative">-$25.000</strong>
+      </div>
+      <div class="transaction">
+        <span>Transferencia ficticia</span>
+        <strong class="negative">-$15.000</strong>
+      </div>
+      <p class="muted" style="margin-top:15px">Todos los movimientos son inventados para esta demostración.</p>
+    </div>
+
+    <div class="box">
+      <h3>Seguridad</h3>
+      <p class="muted">Estado de la interfaz de demostración</p>
+      <p style="margin-top:15px;color:#57dba0">● Panel de prueba activo</p>
+      <p class="muted" style="margin-top:12px">No hay cuentas bancarias ni operaciones reales conectadas.</p>
+    </div>
+
+  </div>
+</section>
 
 <footer>
   © 2026 FINTRIX. Todos los derechos reservados.
@@ -92,7 +182,32 @@ margin-left: 25px;
   Proyecto tecnológico en desarrollo.
 </footer>
 
+<script>
+let balanceVisible = true;
+
+function openPanel(){
+  document.getElementById("home").style.display="none";
+  document.getElementById("panel").style.display="block";
+  window.scrollTo(0,0);
+}
+
+function closePanel(){
+  document.getElementById("panel").style.display="none";
+  document.getElementById("home").style.display="block";
+  window.scrollTo(0,0);
+}
+
+function showHome(){
+  document.getElementById("panel").style.display="none";
+  document.getElementById("home").style.display="block";
+}
+
+function toggleBalance(){
+  const balance=document.getElementById("balance");
+  balanceVisible=!balanceVisible;
+  balance.textContent=balanceVisible?"$850.000":"••••••••";
+}
+</script>
+
 </body>
 </html>
-
-      
