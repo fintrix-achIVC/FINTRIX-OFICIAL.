@@ -308,35 +308,36 @@ function abrirModulo(id){
  document.getElementById(id).classList.add("active");
  document.getElementById(id).scrollIntoView({behavior:"smooth"});
 }
-function buscar(){
- let q=document.getElementById("busqueda").value.toLowerCase().trim();
- let r=document.getElementById("resultados");
- if(!q){r.style.display="block";r.textContent="Escribe qué necesitas para buscar una solución.";return}
- let opciones=[
-  {palabras:["ia","inteligencia","organizar","tarea","asistente","ayuda","informacion"],nombre:"Intelligence AI",id:"intelligence"},
-  {palabras:["seguridad","fraude","estafa","proteger","cuenta","ciberseguridad"],nombre:"Security",id:"security"},
-  {palabras:["dinero","gastos","presupuesto","moneda","finanzas","banco"],nombre:"Finance",id:"finance"},
-  {palabras:["financiamiento","credito","financiar"],nombre:"Financiamiento",id:"financiamiento"},
-  {palabras:["pago","pagos"],nombre:"Pagos digitales",id:"pagos"},
-  {palabras:["tarjeta"],nombre:"Tarjeta FINTRIX",id:"tarjeta"},
-  {palabras:["compra","compras"],nombre:"Compras",id:"compras"},
-  {palabras:["venta","ventas","negocio"],nombre:"Ventas",id:"ventas"}
- ];
- let encontrados=opciones.filter(o=>o.palabras.some(p=>q.includes(p)));
+ async function buscar(){
+ const q=document.getElementById("busqueda").value.trim();
+ const r=document.getElementById("resultados");
+
  r.style.display="block";
- if(!encontrados.length){
-  r.innerHTML="<strong>Estamos buscando una solución.</strong><p style='margin-top:8px;color:#b9cbe1'>Prueba con términos como inteligencia artificial, seguridad, dinero, pagos o compras.</p>";
+
+ if(!q){
+  r.textContent="Escribe tu pregunta.";
   return;
  }
- r.innerHTML="<strong>Soluciones relacionadas:</strong><br>";
- encontrados.forEach(o=>{
-  let b=document.createElement("button");
-  b.className="btn";
-  b.textContent=o.nombre;
-  b.onclick=()=>irA(o.id);
-  r.appendChild(b);
- });
-}
+
+ r.textContent="FINTRIX AI está pensando...";
+
+ try{
+  const response=await fetch("https://fintrix-ia-inversionesdylan22.workers.dev",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({message:q})
+  });
+
+  const data=await response.json();
+
+  if(!response.ok) throw new Error();
+
+  r.textContent=data.reply||"No recibí una respuesta.";
+
+ }catch(error){
+  r.textContent="No pudimos conectar con FINTRIX AI. Inténtalo nuevamente.";
+ }
+ }
 function irA(id){
  let m=document.getElementById(id);
  if(m&&m.classList.contains("module"))abrirModulo(id);
