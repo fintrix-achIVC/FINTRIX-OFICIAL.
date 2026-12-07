@@ -1,59 +1,73 @@
 
+<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080f20">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#060d1c">
 <title>FINTRIX | Intelligence. Security. Finance.</title>
-<meta name="description" content="FINTRIX: innovación y tecnología financiera.">
-
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:Arial,sans-serif;background:#080f20;color:white}
-header{display:flex;justify-content:space-between;align-items:center;padding:22px 8%;border-bottom:1px solid #203450;flex-wrap:wrap;gap:18px}
-.logo{font-size:27px;font-weight:bold;letter-spacing:3px}
-.logo span,h1 span{color:#4d9bff}
-nav{display:flex;gap:22px;flex-wrap:wrap}
-nav a{color:#bdc9dc;text-decoration:none;font-size:14px}
-nav a:hover{color:#63aaff}
-.hero{min-height:75vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:60px 20px;background:radial-gradient(circle at center,#193d68,#080f20 68%)}
-.tag{color:#63aaff;letter-spacing:4px;font-size:12px;margin-bottom:25px}
-h1{font-size:clamp(48px,9vw,85px);letter-spacing:5px;margin-bottom:20px}
-.hero p{color:#b3c1d5;font-size:17px;max-width:580px;line-height:1.8}
-.button{display:inline-block;margin-top:30px;padding:15px 28px;background:#2678e8;color:white;border:0;border-radius:6px;text-decoration:none;font-weight:bold;cursor:pointer}
-.button:hover{background:#4895ff}
-.section{padding:70px 8%;text-align:center}
-.section h2{font-size:32px;margin-bottom:20px}
-.section>p{color:#aebbd0;line-height:1.8}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;margin-top:40px}
-.card{background:#101c30;border:1px solid #243b5b;border-radius:12px;padding:30px 22px;text-align:left}
-.card h3{color:#63aaff;margin-bottom:15px}
-.card p{color:#b3c1d5;line-height:1.7;font-size:14px}
-
-/* PANEL */
-#panel{display:none;min-height:80vh;padding:35px 7%;background:radial-gradient(circle at top right,#17345b,#080f20 60%)}
-.panel-top{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:30px}
-.panel-top p{color:#9db0ca;margin-top:8px}
-.dashboard{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
-.box{background:rgba(17,31,52,.94);border:1px solid #29466b;border-radius:15px;padding:25px;text-align:left}
-.box h3{color:#9fcaff;margin-bottom:20px}
-.balance{font-size:34px;font-weight:bold;margin:15px 0}
-.muted{color:#91a4bf;font-size:13px}
-.digital-card{background:linear-gradient(135deg,#102b50,#2469b9,#11172d);border:1px solid #72b8ff;border-radius:17px;padding:25px;min-height:190px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 12px 35px #0007}
-.digital-card .chip{font-size:27px}
-.digital-card .card-name{font-size:21px;font-weight:bold;letter-spacing:3px}
-.digital-card small{color:#c5ddff;letter-spacing:2px}
-.transaction{display:flex;justify-content:space-between;gap:10px;padding:15px 0;border-bottom:1px solid #293b53;color:#dce8f8;font-size:14px}
-.transaction:last-child{border:0}
-.positive{color:#57dba0}
-.negative{color:#ff9b9b}
-.action{background:#172943;color:white;border:1px solid #345477;border-radius:7px;padding:10px 15px;cursor:pointer}
-.action:hover{background:#24466d}
-.hidden{display:none}
-footer{text-align:center;padding:30px 15px;border-top:1px solid #243b5b;color:#8191aa;font-size:13px}
-@media(max-width:600px){
-header{flex-direction:column}
-nav{justify-content:center}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Arial,sans-serif;background:#070d1b;color:white}
+header{position:sticky;top:0;z-index:20;background:#070d1bf5;border-bottom:1px solid #23436a;padding:17px 4%;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.logo{font-size:27px;font-weight:900;letter-spacing:3px}
+.logo span{color:#28aaff}
+nav{display:flex;gap:17px;flex-wrap:wrap;align-items:center}
+nav a{font-size:12px;color:#c6d5e9;text-decoration:none}
+nav a:hover{color:#42b4ff}
+.btn{border:0;border-radius:7px;padding:13px 19px;background:linear-gradient(110deg,#087fe9,#704be9);color:white;font-weight:bold;cursor:pointer}
+.outline{background:transparent;border:1px solid #3999ec;color:#8dccff}
+.hero{min-height:620px;padding:85px 7%;display:flex;align-items:center;justify-content:space-between;gap:40px;background:radial-gradient(ellipse at 75% 40%,#174d86,#101c3c 35%,#070d1b 75%)}
+.hero-content{max-width:680px}
+.tag{color:#57baff;letter-spacing:5px;font-size:12px}
+h1{font-size:clamp(48px,8vw,82px);letter-spacing:4px;margin:23px 0}
+h1 span{color:#32aaff}
+.hero p{color:#c0d0e6;line-height:1.8;font-size:16px}
+.globe{width:300px;height:300px;flex-shrink:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#a2e5ff,#3182d3 30%,#101d4c 70%);box-shadow:0 0 65px #168fff99,0 0 120px #744bff55;position:relative}
+.globe:after{content:"";position:absolute;inset:30px -40px;border:2px solid #64baff99;border-radius:50%;transform:rotate(-25deg)}
+.search-area{max-width:720px;margin:32px auto 0}
+.searchbox{display:flex;background:#101f36;border:1px solid #388cda;border-radius:12px;padding:7px;box-shadow:0 0 35px #148cff33}
+.searchbox input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:white;padding:13px;font-size:15px}
+.searchbox button{border:0;border-radius:8px;padding:13px 20px;background:#167de0;color:white;font-weight:bold}
+.section{padding:70px 7%;text-align:center}
+.section>p{color:#aebed3;line-height:1.8;margin-top:12px}
+.section h2{font-size:32px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;margin-top:35px}
+.card{padding:25px;text-align:left;background:linear-gradient(145deg,#142944,#0b172a);border:1px solid #284c75;border-radius:13px;transition:.2s}
+.card:hover{transform:translateY(-4px);border-color:#50aaff}
+.symbol{font-size:29px;margin-bottom:15px}
+.card h3{color:#72baff;margin-bottom:12px}
+.card p{font-size:14px;color:#b5c6dc;line-height:1.7}
+.card button{margin-top:17px}
+#resultados{display:none;text-align:left;max-width:720px;margin:15px auto;padding:20px;background:#10213a;border:1px solid #397ebc;border-radius:10px}
+#resultados button{margin:8px 6px 0 0}
+#cuenta{display:none;max-width:700px;margin:30px auto;padding:30px;background:#101e34;border:1px solid #315780;border-radius:14px}
+#cuenta h2{margin-bottom:15px}
+#cuenta p{color:#b5c6dc;line-height:1.8}
+#auth{display:none;position:fixed;inset:0;background:#000c;z-index:50;overflow:auto;padding:30px 15px}
+.authbox{max-width:420px;margin:30px auto;background:#101e34;border:1px solid #4389c5;border-radius:16px;padding:30px;box-shadow:0 0 55px #168bff33}
+.authbox h2{text-align:center;margin-bottom:10px}
+.authbox p{text-align:center;color:#aebed3;font-size:13px;line-height:1.6;margin-bottom:20px}
+.authbox input{width:100%;padding:14px;margin:8px 0;background:#071326;border:1px solid #345477;border-radius:7px;color:white}
+.authbox .btn{width:100%;margin-top:12px}
+.authlinks{text-align:center;margin-top:18px}
+.authlinks button{background:none;border:0;color:#65baff;cursor:pointer;margin:8px}
+#mensaje{margin-top:15px;color:#69c0ff;text-align:center}
+.module{display:none}
+.module.active{display:block}
+footer{text-align:center;padding:30px;border-top:1px solid #263d5b;color:#8298b5;font-size:13px}
+@media(max-width:850px){
+ header{justify-content:center}
+ nav{justify-content:center}
+ .hero{flex-direction:column;text-align:center}
+ .hero-content{display:flex;flex-direction:column;align-items:center}
+ .globe{width:210px;height:210px}
+}
+@media(max-width:500px){
+ nav{gap:12px}
+ nav a{font-size:11px}
+ .searchbox button{padding:12px;font-size:12px}
 }
 </style>
 </head>
@@ -61,152 +75,291 @@ nav{justify-content:center}
 <body>
 
 <header>
-  <div class="logo">FIN<span>TRIX</span></div>
-  <nav>
-    <a href="#inicio" onclick="showHome()">Inicio</a>
-    <a href="#nosotros" onclick="showHome()">Nosotros</a>
-    <a href="#servicios" onclick="showHome()">Soluciones</a>
-    <a href="#panel" onclick="openPanel()">Mi panel</a>
-  </nav>
+ <div class="logo">FIN<span>TRIX</span></div>
+ <nav>
+  <a href="#inicio">Inicio</a>
+  <a href="#nosotros">Nosotros</a>
+  <a href="#soluciones">Soluciones</a>
+  <a href="#financiamiento">Financiamiento</a>
+  <a href="#pagos">Pagos</a>
+  <a href="#tarjeta">Tarjeta</a>
+  <a href="#compras">Compras</a>
+  <a href="#ventas">Ventas</a>
+  <a href="#mi-cuenta" onclick="verCuenta()">Mi cuenta</a>
+  <button class="btn" onclick="abrirAuth('login')">Acceder</button>
+ </nav>
 </header>
 
-<main id="home">
+<main id="contenido">
 
 <section class="hero" id="inicio">
+ <div class="hero-content">
   <div class="tag">THE FUTURE OF FINANCE</div>
   <h1>FIN<span>TRIX</span></h1>
-  <p>
-    Intelligence. Security. Finance.
-    Innovación y tecnología para construir
-    una nueva experiencia financiera digital.
-  </p>
-  <button class="button" onclick="openPanel()">Explorar panel FINTRIX</button>
+  <p><strong>Intelligence. Security. Finance.</strong><br>
+  Tecnología inteligente para ayudarte a encontrar soluciones, administrar tus recursos y proteger tu mundo digital.</p>
+
+  <div class="search-area">
+   <div class="searchbox">
+    <input id="busqueda" type="search" placeholder="¿Qué necesitas resolver hoy?">
+    <button onclick="buscar()">Buscar</button>
+   </div>
+   <div id="resultados"></div>
+  </div>
+
+  <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:25px">
+   <button class="btn" onclick="abrirAuth('registro')">Crear mi cuenta</button>
+   <button class="btn outline" onclick="document.getElementById('soluciones').scrollIntoView({behavior:'smooth'})">Explorar servicios</button>
+  </div>
+ </div>
+ <div class="globe"></div>
 </section>
 
 <section class="section" id="nosotros">
-  <h2>El futuro comienza aquí.</h2>
-  <p>
-    FINTRIX es una marca tecnológica enfocada
-    en innovación, seguridad y soluciones
-    financieras digitales.
-  </p>
+ <h2>La tecnología al servicio de las personas.</h2>
+ <p>FINTRIX conecta inteligencia artificial, ciberseguridad y herramientas financieras en un solo ecosistema digital.</p>
 </section>
 
-<section class="section" id="servicios">
-  <h2>Nuestros pilares</h2>
-  <div class="cards">
-    <div class="card">
-      <h3>Intelligence</h3>
-      <p>Tecnología inteligente para desarrollar nuevas experiencias digitales.</p>
-    </div>
-    <div class="card">
-      <h3>Security</h3>
-      <p>La seguridad y la protección de los usuarios como principios fundamentales.</p>
-    </div>
-    <div class="card">
-      <h3>Finance</h3>
-      <p>Innovación para el futuro de los servicios y herramientas financieras.</p>
-    </div>
+<section class="section" id="soluciones">
+ <h2>Explora FINTRIX</h2>
+ <p>Selecciona la herramienta que necesitas.</p>
+ <div class="cards">
+  <div class="card">
+   <div class="symbol">◈</div>
+   <h3>Intelligence AI</h3>
+   <p>Asistencia inteligente, organización y búsqueda de soluciones.</p>
+   <button class="btn" onclick="abrirModulo('intelligence')">Explorar</button>
   </div>
+  <div class="card">
+   <div class="symbol">⬡</div>
+   <h3>Security</h3>
+   <p>Orientación sobre seguridad digital, prevención de fraudes y protección.</p>
+   <button class="btn" onclick="abrirModulo('security')">Explorar</button>
+  </div>
+  <div class="card">
+   <div class="symbol">⌁</div>
+   <h3>Finance</h3>
+   <p>Presupuestos, administración de recursos y conversión de monedas.</p>
+   <button class="btn" onclick="abrirModulo('finance')">Explorar</button>
+  </div>
+ </div>
 </section>
+
+<section class="section module" id="intelligence">
+ <h2>FINTRIX Intelligence</h2>
+ <p>Cuéntanos qué necesitas y te orientaremos con herramientas de demostración.</p>
+ <div class="card" style="max-width:650px;margin:30px auto">
+  <h3>Asistente FINTRIX AI</h3>
+  <input id="consulta" placeholder="Escribe qué necesitas..." style="width:100%;padding:14px;background:#071326;color:white;border:1px solid #345477;border-radius:7px">
+  <button class="btn" onclick="consultar()" style="margin-top:15px">Consultar</button>
+  <div id="respuesta" style="margin-top:18px;color:#83c5ff;line-height:1.7"></div>
+ </div>
+</section>
+
+<section class="section module" id="security">
+ <h2>FINTRIX Security</h2>
+ <p>Centro educativo de seguridad digital.</p>
+ <div class="cards">
+  <div class="card"><h3>Protección de cuentas</h3><p>Aprende a proteger tus accesos y activar la verificación en dos pasos.</p></div>
+  <div class="card"><h3>Prevención de fraudes</h3><p>Reconoce mensajes sospechosos y evita compartir códigos privados.</p></div>
+  <div class="card"><h3>Seguridad digital</h3><p>Aprende hábitos para navegar y operar de forma más segura.</p></div>
+ </div>
+</section>
+
+<section class="section module" id="finance">
+ <h2>FINTRIX Finance</h2>
+ <p>Herramientas de planificación y administración.</p>
+ <div class="card" style="max-width:650px;margin:30px auto">
+  <h3>Presupuesto personal</h3>
+  <input id="ingresos" type="number" placeholder="Ingresos mensuales" style="width:100%;padding:13px;margin:8px 0;background:#071326;color:white;border:1px solid #345477;border-radius:7px">
+  <input id="gastos" type="number" placeholder="Gastos mensuales" style="width:100%;padding:13px;margin:8px 0;background:#071326;color:white;border:1px solid #345477;border-radius:7px">
+  <button class="btn" onclick="presupuesto()">Calcular</button>
+  <div id="presupuestoResultado" style="margin-top:15px;color:#83c5ff"></div>
+ </div>
+</section>
+
+<section class="section" id="financiamiento">
+ <h2>Financiamiento</h2>
+ <p>Información y orientación para conocer alternativas de financiamiento y planificar tus objetivos.</p>
+ <div class="cards">
+  <div class="card"><h3>Planificación</h3><p>Organiza tus metas y necesidades económicas.</p></div>
+  <div class="card"><h3>Información</h3><p>Aprende a comparar condiciones, costos y requisitos de productos financieros.</p></div>
+ </div>
+</section>
+
+<section class="section" id="pagos">
+ <h2>Pagos digitales</h2>
+ <p>Un espacio para futuras herramientas de pago y gestión de operaciones.</p>
+ <div class="card" style="max-width:600px;margin:25px auto">
+  <h3>Centro de pagos</h3>
+  <p>La conexión con pagos reales se habilitará mediante proveedores autorizados y sistemas seguros.</p>
+  <small>Actualmente no procesa pagos.</small>
+ </div>
+</section>
+
+<section class="section" id="tarjeta">
+ <h2>Tarjeta FINTRIX</h2>
+ <div class="card" style="max-width:450px;margin:25px auto;background:linear-gradient(130deg,#123c70,#165da7,#29204d)">
+  <div style="display:flex;justify-content:space-between">
+   <strong>FINTRIX</strong><span>◈</span>
+  </div>
+  <h2 style="margin:35px 0 15px">FINTRIX ONE</h2>
+  <p>DISEÑO DE TARJETA DIGITAL</p>
+  <p style="margin-top:25px">DEMO · SIN VALIDEZ DE PAGO</p>
+ </div>
+</section>
+
+<section class="section" id="compras">
+ <h2>Compras</h2>
+ <p>Un futuro espacio para descubrir servicios y productos digitales.</p>
+</section>
+
+<section class="section" id="ventas">
+ <h2>Ventas</h2>
+ <p>Herramientas futuras para negocios, comercios y vendedores.</p>
+</section>
+
+<section class="section" id="mi-cuenta">
+ <div id="cuenta">
+  <h2>Mi cuenta FINTRIX</h2>
+  <p id="bienvenida">Bienvenido a tu espacio de demostración.</p>
+  <button class="btn" onclick="cerrarSesion()" style="margin-top:20px">Cerrar sesión</button>
+ </div>
+ <h2>Tu espacio FINTRIX</h2>
+ <p>Accede a tu experiencia digital.</p>
+ <button class="btn" onclick="abrirAuth('login')" style="margin-top:20px">Iniciar sesión</button>
+ <button class="btn outline" onclick="abrirAuth('registro')" style="margin-top:20px">Crear cuenta</button>
+</section>
+
 </main>
 
-<!-- PANEL DE DEMOSTRACIÓN -->
-<section id="panel">
-  <div class="panel-top">
-    <div>
-      <h2>Panel FINTRIX</h2>
-      <p>Bienvenido a tu espacio digital de demostración.</p>
-    </div>
-    <button class="action" onclick="closePanel()">Volver al inicio</button>
+<div id="auth">
+ <div class="authbox">
+  <h2 id="tituloAuth">Bienvenido a FINTRIX</h2>
+  <p id="descripcionAuth">Accede a tu espacio digital.</p>
+  <div id="campoNombre" style="display:none">
+   <input id="nombre" placeholder="Nombre de usuario" maxlength="40">
   </div>
-
-  <div class="dashboard">
-
-    <div class="box">
-      <h3>Saldo disponible</h3>
-      <p class="muted">Saldo ficticio de demostración</p>
-      <div class="balance" id="balance">$850.000</div>
-      <button class="action" onclick="toggleBalance()">Mostrar / ocultar saldo</button>
-    </div>
-
-    <div class="box">
-      <h3>Mi tarjeta digital</h3>
-      <div class="digital-card">
-        <div style="display:flex;justify-content:space-between">
-          <strong>FINTRIX</strong>
-          <span class="chip">▦</span>
-        </div>
-        <div>
-          <div class="card-name">FINTRIX ONE</div>
-          <small>TARJETA DE DEMOSTRACIÓN</small>
-        </div>
-        <div style="display:flex;justify-content:space-between">
-          <small>USUARIO DEMO</small>
-          <strong>VIRTUAL</strong>
-        </div>
-      </div>
-    </div>
-
-    <div class="box">
-      <h3>Movimientos recientes</h3>
-      <div class="transaction">
-        <span>Depósito de prueba</span>
-        <strong class="positive">+$100.000</strong>
-      </div>
-      <div class="transaction">
-        <span>Compra de prueba</span>
-        <strong class="negative">-$25.000</strong>
-      </div>
-      <div class="transaction">
-        <span>Transferencia ficticia</span>
-        <strong class="negative">-$15.000</strong>
-      </div>
-      <p class="muted" style="margin-top:15px">Todos los movimientos son inventados para esta demostración.</p>
-    </div>
-
-    <div class="box">
-      <h3>Seguridad</h3>
-      <p class="muted">Estado de la interfaz de demostración</p>
-      <p style="margin-top:15px;color:#57dba0">● Panel de prueba activo</p>
-      <p class="muted" style="margin-top:12px">No hay cuentas bancarias ni operaciones reales conectadas.</p>
-    </div>
-
+  <input id="correo" type="email" placeholder="Correo de demostración">
+  <input id="clave" type="password" placeholder="Contraseña ficticia">
+  <button class="btn" id="botonAuth" onclick="autenticar()">Iniciar sesión</button>
+  <div id="mensaje"></div>
+  <div class="authlinks">
+   <button onclick="cambiarAuth('login')">Iniciar sesión</button>
+   <button onclick="cambiarAuth('registro')">Crear cuenta</button>
+   <br>
+   <button onclick="cerrarAuth()">Volver a la página</button>
   </div>
-</section>
+  <p style="margin-top:15px;font-size:11px">Prototipo de demostración. No utilices contraseñas reales. Los datos no se guardan ni se envían a un servidor.</p>
+ </div>
+</div>
 
 <footer>
-  © 2026 FINTRIX. Todos los derechos reservados.
-  <br><br>
-  Proyecto tecnológico en desarrollo.
+ © 2026 FINTRIX · Intelligence. Security. Finance.
+ <br><br>Proyecto tecnológico en desarrollo.
 </footer>
 
 <script>
-let balanceVisible = true;
+let modo="login";
+let usuarioDemo="";
 
-function openPanel(){
-  document.getElementById("home").style.display="none";
-  document.getElementById("panel").style.display="block";
-  window.scrollTo(0,0);
+function abrirAuth(tipo){
+ cambiarAuth(tipo);
+ document.getElementById("auth").style.display="block";
 }
-
-function closePanel(){
-  document.getElementById("panel").style.display="none";
-  document.getElementById("home").style.display="block";
-  window.scrollTo(0,0);
+function cerrarAuth(){
+ document.getElementById("auth").style.display="none";
 }
-
-function showHome(){
-  document.getElementById("panel").style.display="none";
-  document.getElementById("home").style.display="block";
+function cambiarAuth(tipo){
+ modo=tipo;
+ document.getElementById("campoNombre").style.display=tipo==="registro"?"block":"none";
+ document.getElementById("tituloAuth").textContent=tipo==="registro"?"Crear cuenta FINTRIX":"Bienvenido a FINTRIX";
+ document.getElementById("descripcionAuth").textContent=tipo==="registro"?"Prepara tu perfil de demostración.":"Accede a tu espacio de demostración.";
+ document.getElementById("botonAuth").textContent=tipo==="registro"?"Crear cuenta demo":"Iniciar sesión";
+ document.getElementById("mensaje").textContent="";
 }
-
-function toggleBalance(){
-  const balance=document.getElementById("balance");
-  balanceVisible=!balanceVisible;
-  balance.textContent=balanceVisible?"$850.000":"••••••••";
+function autenticar(){
+ let correo=document.getElementById("correo").value.trim();
+ let clave=document.getElementById("clave").value;
+ let nombre=document.getElementById("nombre").value.trim();
+ if(!correo.includes("@")||clave.length<4){
+  document.getElementById("mensaje").textContent="Completa los datos de demostración correctamente.";
+  return;
+ }
+ if(modo==="registro"&&nombre.length<2){
+  document.getElementById("mensaje").textContent="Escribe tu nombre de usuario.";
+  return;
+ }
+ usuarioDemo=modo==="registro"?nombre:correo.split("@")[0];
+ document.getElementById("bienvenida").textContent="Bienvenido, "+usuarioDemo+". Esta es tu cuenta de demostración.";
+ document.getElementById("cuenta").style.display="block";
+ document.getElementById("auth").style.display="none";
+ document.getElementById("mi-cuenta").scrollIntoView({behavior:"smooth"});
+}
+function cerrarSesion(){
+ usuarioDemo="";
+ document.getElementById("cuenta").style.display="none";
+}
+function verCuenta(){
+ document.getElementById("mi-cuenta").scrollIntoView({behavior:"smooth"});
+}
+function abrirModulo(id){
+ document.querySelectorAll(".module").forEach(m=>m.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ document.getElementById(id).scrollIntoView({behavior:"smooth"});
+}
+function buscar(){
+ let q=document.getElementById("busqueda").value.toLowerCase().trim();
+ let r=document.getElementById("resultados");
+ if(!q){r.style.display="block";r.textContent="Escribe qué necesitas para buscar una solución.";return}
+ let opciones=[
+  {palabras:["ia","inteligencia","organizar","tarea","asistente","ayuda","informacion"],nombre:"Intelligence AI",id:"intelligence"},
+  {palabras:["seguridad","fraude","estafa","proteger","cuenta","ciberseguridad"],nombre:"Security",id:"security"},
+  {palabras:["dinero","gastos","presupuesto","moneda","finanzas","banco"],nombre:"Finance",id:"finance"},
+  {palabras:["financiamiento","credito","financiar"],nombre:"Financiamiento",id:"financiamiento"},
+  {palabras:["pago","pagos"],nombre:"Pagos digitales",id:"pagos"},
+  {palabras:["tarjeta"],nombre:"Tarjeta FINTRIX",id:"tarjeta"},
+  {palabras:["compra","compras"],nombre:"Compras",id:"compras"},
+  {palabras:["venta","ventas","negocio"],nombre:"Ventas",id:"ventas"}
+ ];
+ let encontrados=opciones.filter(o=>o.palabras.some(p=>q.includes(p)));
+ r.style.display="block";
+ if(!encontrados.length){
+  r.innerHTML="<strong>Estamos buscando una solución.</strong><p style='margin-top:8px;color:#b9cbe1'>Prueba con términos como inteligencia artificial, seguridad, dinero, pagos o compras.</p>";
+  return;
+ }
+ r.innerHTML="<strong>Soluciones relacionadas:</strong><br>";
+ encontrados.forEach(o=>{
+  let b=document.createElement("button");
+  b.className="btn";
+  b.textContent=o.nombre;
+  b.onclick=()=>irA(o.id);
+  r.appendChild(b);
+ });
+}
+function irA(id){
+ let m=document.getElementById(id);
+ if(m&&m.classList.contains("module"))abrirModulo(id);
+ else m.scrollIntoView({behavior:"smooth"});
+}
+function consultar(){
+ let q=document.getElementById("consulta").value.trim();
+ let r=document.getElementById("respuesta");
+ if(!q){r.textContent="Escribe primero qué necesitas.";return}
+ r.textContent="Gracias por tu consulta. Este prototipo todavía no está conectado a un servicio de inteligencia artificial. FINTRIX AI estará disponible cuando conectemos un proveedor seguro de IA. Por ahora puedes explorar las herramientas de la plataforma.";
+}
+function presupuesto(){
+ let i=Number(document.getElementById("ingresos").value);
+ let g=Number(document.getElementById("gastos").value);
+ let r=document.getElementById("presupuestoResultado");
+ if(i<0||g<0||!Number.isFinite(i)||!Number.isFinite(g)||document.getElementById("ingresos").value===""||document.getElementById("gastos").value===""){
+  r.textContent="Introduce cantidades válidas.";
+  return;
+ }
+ r.textContent="Diferencia entre ingresos y gastos: $"+(i-g).toLocaleString("es-CL")+" CLP. Cálculo de demostración.";
 }
 </script>
-
 </body>
-</html>.
+</html>
+
+      
