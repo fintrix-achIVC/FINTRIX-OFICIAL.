@@ -342,11 +342,32 @@ function irA(id){
  if(m&&m.classList.contains("module"))abrirModulo(id);
  else m.scrollIntoView({behavior:"smooth"});
 }
-function consultar(){
- let q=document.getElementById("consulta").value.trim();
- let r=document.getElementById("respuesta");
- if(!q){r.textContent="Escribe primero qué necesitas.";return}
- r.textContent="Gracias por tu consulta. Este prototipo todavía no está conectado a un servicio de inteligencia artificial. FINTRIX AI estará disponible cuando conectemos un proveedor seguro de IA. Por ahora puedes explorar las herramientas de la plataforma.";
+async function consultar(){
+ const q=document.getElementById("consulta").value.trim();
+ const r=document.getElementById("respuesta");
+
+ if(!q){
+  r.textContent="Escribe primero qué necesitas.";
+  return;
+ }
+
+ r.textContent="FINTRIX AI está pensando...";
+
+ try{
+  const response=await fetch("https://fintrix-ia-inversionesdylan22.workers.dev",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({message:q})
+  });
+
+  const data=await response.json();
+
+  if(!response.ok) throw new Error();
+
+  r.textContent=data.reply||"No recibí una respuesta.";
+ }catch(error){
+  r.textContent="No pudimos conectar con FINTRIX AI. Inténtalo nuevamente.";
+ }
 }
 function presupuesto(){
  let i=Number(document.getElementById("ingresos").value);
